@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGPA / CGPA Target Simulator | SJEC Mangaluru</title>
+<meta name="claude:search" content="A CLPBL project website for a credit-weighted SGPA and CGPA target and grade-improvement simulator. Students can sign in, enter semester credits and SGPAs, get the exact required SGPA with a feasibility verdict, rank subjects by credit leverage, simulate backlog grade replacement and see a CGPA trajectory chart. It also presents the project report: abstract, problem, research, objectives, business model canvas, SWOT, testing and conclusion. Academic poster style in cream, brick red and teal.">
+<meta name="description" content="Credit-Weighted SGPA / CGPA Target & Grade-Improvement Simulator: CLPBL project, Department of Mechanical Engineering, St Joseph Engineering College, Mangaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b class="brand">SJEC · CGPA Simulator</b>
+  <div class="links">
+    <a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#formulation">Formulation</a><a href="#objectives">Objectives</a><a href="#sim">Simulator</a><a href="#testing">Testing</a><a href="#bmc">BMC</a><a href="#swot">SWOT</a><a href="#conclusion">Conclusion</a>
+  </div>
+  <div id="acct" class="acct"><a class="btn small" href="login.html">Student login</a></div>
+</div></nav>
+
+<header class="wrap">
+  <div class="college">
+    <img src="logo.svg" alt="St Joseph Engineering College crest" width="104" height="95">
+    <div>
+      <h3>St Joseph Engineering College, Mangaluru</h3>
+      <p>An Autonomous Institution · Department of Mechanical Engineering</p>
+      <p>Course Level Problem Based Learning (CLPBL) · Applied Mathematics for Mechanical Stream (1BMATM101) · First Semester</p>
+    </div>
+  </div>
+  <h1 class="title">Credit-Weighted SGPA / CGPA Target &amp; Grade-Improvement Simulator</h1>
+  <div class="credits">
+    <span><b>Guide:</b> Ms. Pratibha KN, Assistant Professor, Dept. of Mathematics</span>
+    <span><b>HOD:</b> Dr. Jagadeesha B, Dept. of Mathematics</span>
+    <span><b>Team:</b> L02 Aaron Pais · L11 Deshon Vas · L48 Stelwyn Lobo · L56 Ameen Abdul Kareem</span>
+    <span><b>Academic Year:</b> 2026–2027</span>
+  </div>
+  <div class="cta"><a class="btn" href="#sim">Open the simulator</a><a class="btn ghost" href="login.html" id="ctaLogin">Log in to save your data</a></div>
+</header>
+
+<main class="wrap">
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <div class="two">
+    <div>
+      <p>Engineering students under the 10-point credit-weighted grading system struggle to work out the exact performance they need in upcoming semesters to reach a target CGPA, and how much course credits and backlog grade replacements really matter. Many rely on rough mental estimates or simple unweighted averages. That leads to misallocated study effort and unrealistic placement or distinction targets.</p>
+      <p>This single-website simulator uses <b>weighted averages</b>, <b>linear target-solving equations</b> and <b>partial-derivative sensitivity analysis</b>. Students enter completed semester credits and SGPAs, configure upcoming subjects with individual credit weights, and get the exact required SGPA over the remaining credits. They also see a feasibility verdict (<i>Achievable</i>, <i>Stretch</i> or <i>Out of Reach</i>), a trajectory comparison and a credit-leverage ranking.</p>
+    </div>
+    <div class="rule"></div>
+    <div>
+      <h4 class="mini">Keywords</h4>
+      <div class="chips">
+        <span>Credit-Weighted Average</span><span>SGPA / CGPA Optimization</span><span>Sensitivity Analysis (Partial Derivatives)</span><span>Linear Target Solving</span><span>Backlog Grade Replacement</span><span>10-Point Grading Scale</span><span>Single-Page Web Simulator</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <h2>Chapter 1 · Problem description</h2>
+  <p class="lead">SGPA and CGPA are <b>credit-weighted averages</b>, not simple means. Core courses carry 3–4 credits, while labs and value-added courses carry 1–2. Students who think in unweighted averages overestimate how much a high score in a low-credit course helps, and underestimate the long-term drag of a poor grade in a high-credit core subject.</p>
+  <p class="lead">As semesters pass, the total credits (∑C<sub>i</sub>) keep growing, so the CGPA gets harder and harder to move. This <b>mathematical inertia</b> catches students off guard before placement cutoffs of 7.0, 7.5 or 8.0.</p>
+  <div class="cards3">
+    <div class="pc"><h4>Unreachable targets</h4><p>Without solving the remaining-credit equation, students set goals that need an SGPA above 10.0.</p></div>
+    <div class="pc"><h4>Misallocated study effort</h4><p>Equal preparation time goes to subjects with very different credit leverage.</p></div>
+    <div class="pc"><h4>Unclear backlog impact</h4><p>Students can't easily quantify how much replacing g<sub>old</sub> with g<sub>new</sub> lifts their standing.</p></div>
+  </div>
+  <blockquote>The problem is not just calculating what your CGPA is today. It is knowing mathematically what target is still reachable, which high-credit subjects give the highest return on effort, and how backlog clearance shifts your curve.</blockquote>
+</section>
+
+<section id="research">
+  <h2>Chapters 2 &amp; 3 · Research findings</h2>
+  <div class="two">
+    <div>
+      <h4 class="mini">Secondary research</h4>
+      <ol class="find">
+        <li><b>UGC and VTU guidelines</b> compute cumulative performance as credit-weighted sums of grade points on a 0–10 scale. A 4-credit theory paper carries four times the weight of a 1-credit lab, so a planning tool must accept individual credit weights.</li>
+        <li><b>Existing online CGPA calculators</b> look backwards. They convert marks into one number, but they don't solve the inverse target equation, check feasibility or rank course leverage.</li>
+        <li><b>Sensitivity analysis</b>: for a weighted-sum objective, the rate of change with respect to one course grade is constant and equal to its normalised credit weight c<sub>j</sub>/C<sub>total</sub>.</li>
+      </ol>
+    </div>
+    <div class="rule"></div>
+    <div>
+      <h4 class="mini">Primary research (peer discussions)</h4>
+      <div class="obs"><b>Percentage vs credit-weighted confusion</b><p>Students assume going from 7.5 to 8.0 needs an 8.5 SGPA, ignoring the credit ratio. <i>→ A single-screen feasibility verdict removes the ambiguity.</i></p></div>
+      <div class="obs"><b>Study-time prioritisation</b><p>Equal revision hours go to 1-, 3- and 4-credit subjects. <i>→ A ranked credit-leverage breakdown shows the real impact.</i></p></div>
+      <div class="obs"><b>Backlog anxiety</b><p>Students underestimate how much clearing one backlog helps. <i>→ An interactive grade-replacement simulator.</i></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formulation">
+  <h2>Chapter 4 · Problem definition &amp; mathematical formulation</h2>
+  <div class="fgrid">
+    <div class="fx"><h4>Cumulative CGPA</h4>
+      $$\text{CGPA}_{\text{curr}}=\frac{\sum C_i\cdot \text{SGPA}_i}{\sum C_i}$$
+      <p>Each semester is weighted by its credits \(C_i\).</p></div>
+    <div class="fx"><h4>4.1 Inverse target feasibility</h4>
+      $$\text{SGPA}_{\text{req}}=\frac{\text{CGPA}_{\text{target}}\,(C_{\text{curr}}+M)-C_{\text{curr}}\,\text{CGPA}_{\text{curr}}}{M}$$
+      <p>If \(\text{SGPA}_{\text{req}}>10.0\), the target is mathematically impossible within \(M\) credits.</p></div>
+    <div class="fx"><h4>4.2 Marginal credit leverage</h4>
+      $$\frac{\partial\,\text{CGPA}}{\partial g_j}=\frac{c_j}{C_{\text{total}}}$$
+      <p>The CGPA gain per grade point in subject \(j\) depends only on its credit share.</p></div>
+    <div class="fx"><h4>4.3 Backlog / retake grade replacement</h4>
+      $$\Delta\text{CGPA}_{\text{retake}}=\frac{c_{\text{sub}}\,(g_{\text{new}}-g_{\text{old}})}{C_{\text{total}}}$$
+      <p>The net cumulative shift when a retaken course improves from \(g_{\text{old}}\) to \(g_{\text{new}}\).</p></div>
+  </div>
+</section>
+
+<section id="objectives">
+  <h2>Chapter 5 · Project objectives</h2>
+  <ol class="objs">
+    <li><b>Credit-weighted cumulative computation</b><span>Compute current CGPA accurately from variable semester credits on the 10-point scale.</span></li>
+    <li><b>Solve inverse target equations</b><span>Find the exact required SGPA and classify it as Achievable, Stretch (&gt; 9.0) or Out of Reach (&gt; 10.0).</span></li>
+    <li><b>Rank subject-level credit leverage</b><span>Compute partial-derivative sensitivity coefficients to find the subjects with the largest CGPA gain.</span></li>
+    <li><b>Model backlog &amp; retake replacement</b><span>Quantify the exact CGPA recovery from replacing a low or failed grade.</span></li>
+    <li><b>Instant visual feedback</b><span>All inputs, verdicts and charts in one self-contained web interface.</span></li>
+  </ol>
+  <h4 class="mini" style="margin-top:26px">Algorithm flow</h4>
+  <div class="flow">
+    <div class="step">Input current credits &amp; CGPA</div><div class="arrow">➜</div>
+    <div class="step">Define target CGPA &amp; remaining credits M</div><div class="arrow">➜</div>
+    <div class="step">Evaluate feasibility (SGPA<sub>req</sub> ≤ 10.0)</div><div class="arrow">➜</div>
+    <div class="step">Calculate course credit sensitivity</div><div class="arrow">➜</div>
+    <div class="step">Generate optimal study allocation &amp; trajectory</div>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="simhead">
+    <h2>Chapter 8 · The simulator</h2>
+    <div id="saveState" class="savestate">Guest mode: your data isn't saved. <a href="login.html">Log in</a> to keep it.</div>
+  </div>
+
+  <div class="card">
+    <h3><i>1</i>Cumulative module: completed semesters</h3>
+    <p class="hint">Enter the credits and SGPA of each semester you've finished.</p>
+    <div class="scroll"><table id="histT"><thead><tr><th>Semester</th><th>Credits (C<sub>i</sub>)</th><th>SGPA<sub>i</sub></th><th>CGPA after</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn ghost" id="addHist">+ Add semester</button></div>
+    <div class="kpis">
+      <div class="kpi"><span>Current CGPA</span><b id="kG">–</b></div>
+      <div class="kpi"><span>Credits completed (C<sub>curr</sub>)</span><b id="kC">–</b></div>
+      <div class="kpi"><span>Semesters left (of 8)</span><b id="kR">–</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i>2</i>Inverse target solver</h3>
+    <p class="hint">Remaining credits M = semesters you plan over × credits per semester.</p>
+    <div class="row">
+      <label class="f">Target CGPA<input id="tgt" type="number" min="0" max="10" step="0.05" value="8.00"></label>
+      <label class="f">Plan over next … semesters<input id="planSems" type="number" min="1" max="8" step="1" value="7"></label>
+      <label class="f">Credits per semester<input id="perSem" type="number" min="1" step="1" value="20"></label>
+      <label class="f">Remaining credits (M)<input id="mOut" type="text" readonly tabindex="-1"></label>
+    </div>
+    <div class="hero">
+      <div class="big" id="reqBox"><span>Required SGPA (SGPA<sub>req</sub>)</span><b id="reqV">–</b><span class="tag" id="reqTag"></span></div>
+      <div class="msg"><p id="reqMsg"></p>
+        <div class="kpis" style="margin-top:0">
+          <div class="kpi"><span>Max CGPA reachable (all 10s)</span><b id="kMax">–</b></div>
+          <div class="kpi"><span>Total credits (C<sub>curr</sub> + M)</span><b id="kTot">–</b></div>
+        </div>
+        <p class="scale">Verdict bands: ≤ 0 already achieved · 0–9.0 achievable · 9.0–10.0 stretch · &gt; 10.0 out of reach</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i>3</i>Leverage module: this semester's subjects</h3>
+    <p class="hint">SJEC Mechanical stream, 2025 scheme. Pick the grade you expect in each course. 0-credit courses don't change the SGPA, so they're left out.</p>
+    <div class="row" style="margin-bottom:10px">
+      <label class="f">Semester scheme<select id="preset">
+        <option value="I">I Semester · Chemistry group (20 credits)</option>
+        <option value="II" selected>II Semester · Physics group (20 credits)</option>
+      </select></label>
+    </div>
+    <div class="scroll"><table id="subT"><thead><tr><th>Course</th><th>Credits</th><th>Expected grade</th><th>∂CGPA/∂g<sub>j</sub></th><th>Gain if O grade</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn ghost" id="addSub">+ Add course</button></div>
+    <div class="kpis">
+      <div class="kpi"><span>Projected SGPA</span><b id="kS">–</b></div>
+      <div class="kpi"><span>Projected CGPA after this sem</span><b id="kPC">–</b></div>
+      <div class="kpi"><span>Versus required SGPA</span><b id="kOn">–</b></div>
+    </div>
+    <div class="note" id="path"></div>
+  </div>
+
+  <div class="card">
+    <h3><i>4</i>Retake module: backlogs &amp; grade improvement</h3>
+    <p class="hint">Simulate clearing a failed course (F → pass) or improving a low grade.</p>
+    <label class="chk"><input type="checkbox" id="failCounted" checked><span><b>Failed credits are already counted in my CGPA as 0.</b> Untick this if failed courses are left out until they're cleared.</span></label>
+    <div class="scroll"><table id="blT"><thead><tr><th>Course</th><th>Credits</th><th>g<sub>old</sub></th><th>g<sub>new</sub></th><th>ΔCGPA<sub>retake</sub></th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="tools"><button class="btn ghost" id="addBl">+ Add course</button></div>
+    <div class="kpis">
+      <div class="kpi"><span>CGPA now</span><b id="bA">–</b></div>
+      <div class="kpi"><span>CGPA after clearing</span><b id="bB">–</b></div>
+      <div class="kpi"><span>Change</span><b id="bD">–</b></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Results &amp; visualization</h3>
+  <div class="charts">
+    <div class="chart">
+      <h4>CGPA trajectory comparison</h4>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Completed</span><span><i style="background:var(--teal)"></i>Required target</span><span><i style="background:var(--red)"></i>Conservative (projected SGPA)</span><span><i style="background:var(--steel)"></i>Max potential (10.0)</span></div>
+      <svg id="traj" role="img" aria-label="CGPA trajectory by semester"></svg>
+    </div>
+    <div class="chart">
+      <h4>Credit-leverage ranking</h4>
+      <div class="legend"><span>CGPA gain if each course is raised to an O grade (10)</span></div>
+      <div class="lev" id="lev"></div>
+    </div>
+  </div>
+  <div class="sum">
+    <h4>Overall standing</h4>
+    <div class="kpis">
+      <div class="kpi"><span>CGPA today</span><b id="sNow">–</b></div>
+      <div class="kpi"><span>After backlogs cleared</span><b id="sBl">–</b></div>
+      <div class="kpi"><span>After backlogs + this semester</span><b id="sAll">–</b></div>
+      <div class="kpi"><span>Target</span><b id="sT">–</b></div>
+    </div>
+    <p id="sMsg"></p>
+  </div>
+  <div class="tools"><button class="btn ghost" id="resetBtn">Reset to sample data</button></div>
+</section>
+
+<section id="testing">
+  <h2>Chapter 8.3 · Testing against hand calculations</h2>
+  <p class="lead">Each case loads into the simulator above, and the result is checked live against the hand-calculated value.</p>
+  <div class="cards3" id="tests"></div>
+</section>
+
+<section id="bmc">
+  <h2>Chapter 6 · Business model canvas</h2>
+  <div class="bmc">
+    <div class="b kp"><h4>Key partners</h4><ul><li>Student clubs &amp; peer mentoring cells</li><li>Academic advisors &amp; faculty</li><li>College coding &amp; math communities</li></ul></div>
+    <div class="b ka"><h4>Key activities</h4><ul><li>Mathematical model design</li><li>Single-page web development</li><li>Formula validation &amp; edge-case testing</li></ul></div>
+    <div class="b kr"><h4>Key resources</h4><ul><li>Weighted-average &amp; sensitivity formulas</li><li>Web interface &amp; charting logic</li><li>Student test scenarios</li></ul></div>
+    <div class="b vp"><h4>Value propositions</h4><ul><li><b>Clarity:</b> the exact required SGPA in seconds</li><li><b>Prioritisation:</b> highlights high-credit-leverage subjects</li><li><b>Zero hardware:</b> runs in any browser</li></ul></div>
+    <div class="b cr"><h4>Customer relationships</h4><ul><li>Self-serve interactive tool</li><li>Pre-loaded student scenario presets</li><li>Open feedback for new grading rules</li></ul></div>
+    <div class="b ch"><h4>Channels</h4><ul><li>College intranet / LMS links</li><li>GitHub / open web hosting</li><li>Campus workshops &amp; peer sharing</li></ul></div>
+    <div class="b cs"><h4>Customer segments</h4><ul><li>Undergraduate engineering students</li><li>Students preparing for placement cutoffs</li><li>Students clearing backlogs / retakes</li></ul></div>
+    <div class="b cost"><h4>Cost structure &amp; sustainability</h4><p>Built with open-source web technologies and no server hardware. Hosting and printing costs are minimal (total project expense ₹1,550), and the tool is free for students.</p></div>
+  </div>
+</section>
+
+<section id="swot">
+  <h2>Chapter 7 · SWOT analysis</h2>
+  <div class="swot">
+    <div class="s"><h4>Strengths</h4><ul><li>Instant clarity: exact target equations and sensitivity rankings replace guesswork</li><li>Purely software: works on any laptop or phone browser with no installation</li><li>Built-in feasibility checks warn when a target needs an SGPA above 10.0</li></ul></div>
+    <div class="w"><h4>Weaknesses</h4><ul><li>Percentage-conversion rules vary between universities (CGPA × 9.5 vs (CGPA − 0.75) × 10)</li><li>Without ERP integration, grades are entered by hand</li></ul></div>
+    <div class="o"><h4>Opportunities</h4><ul><li>Multi-scheme support: 4-point GPA, honours tracks, minor-degree credits</li><li>Placement and scholarship eligibility tracking semester by semester</li></ul></div>
+    <div class="t"><h4>Threats</h4><ul><li>Changes to grading brackets or backlog rules need prompt formula updates</li><li>Many simple calculators exist, so sensitivity analysis and backlog simulation are what set this apart</li></ul></div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <h2>Chapter 10 · Conclusion</h2>
+  <p class="lead">The project built a software-based Credit-Weighted SGPA / CGPA Target &amp; Grade-Improvement Simulator grounded in applied mathematics. It extends weighted-average computation with inverse target solving, partial-derivative sensitivity coefficients and backlog grade-replacement modelling.</p>
+  <div class="cards3">
+    <div class="pc"><h4>Verified feasibility planning</h4><p>Students can instantly tell achievable targets from stretch goals and impossible cutoffs.</p></div>
+    <div class="pc"><h4>Data-driven study allocation</h4><p>Credit-leverage rankings show how much more high-credit core courses count.</p></div>
+    <div class="pc"><h4>Quantified backlog recovery</h4><p>Replacing an old grade point gives an exact, verifiable ΔCGPA.</p></div>
+  </div>
+  <h4 class="mini" style="margin-top:26px;color:var(--red)">Future scope</h4>
+  <ul class="scope">
+    <li><b>University rule presets:</b> configurable grading scales and percentage-conversion formulas.</li>
+    <li><b>Study-hour allocation optimizer:</b> credit leverage combined with subject difficulty to suggest weekly revision hours.</li>
+    <li><b>Exportable semester plans:</b> personalised target roadmaps to save or download for advising sessions.</li>
+  </ul>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>University Grants Commission (UGC), <i>Guidelines on Adoption of Choice Based Credit System (CBCS)</i>, New Delhi, India.</li>
+    <li>Visvesvaraya Technological University (VTU), <i>Regulations Governing the Degree of Bachelor of Engineering / Technology</i>, Belagavi, Karnataka.</li>
+    <li>R. L. Burden and J. D. Faires, <i>Numerical Analysis</i>, 10th ed., Cengage Learning.</li>
+    <li>E. Kreyszig, <i>Advanced Engineering Mathematics</i>, 10th ed., Wiley.</li>
+  </ol>
+</section>
+</main>
+
+<footer><div class="wrap">St Joseph Engineering College, Mangaluru · Department of Mechanical Engineering · CLPBL · 1BMATM101 · 2026–2027</div></footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.getElementById('formulation'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
