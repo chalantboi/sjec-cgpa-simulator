@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student login | SJEC CGPA Simulator</title>
+<meta name="claude:search" content="Student login and sign-up page for the SJEC credit-weighted CGPA target simulator. Students sign in with email and password, or create an account with their name and USN, to save their semester data. Cream card with brick-red top border and the college crest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <b class="brand" style="display:block">SJEC · CGPA Simulator</b>
+  <div class="links"></div>
+  <a class="btn small ghost" href="index.html">← Back to site</a>
+</div></nav>
+
+<main class="auth">
+  <div class="authcard">
+    <div class="college">
+      <img src="logo.svg" alt="St Joseph Engineering College crest" width="64" height="58">
+      <div><h3>St Joseph Engineering College</h3><p style="margin:2px 0 0;font-size:.85rem;color:var(--muted)">CGPA Target Simulator · Student portal</p></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabIn" class="on" role="tab">Log in</button>
+      <button type="button" id="tabUp" role="tab">Create account</button>
+    </div>
+    <div class="alert" id="alert"></div>
+
+    <form id="fIn" autocomplete="on">
+      <label class="f">Email<input id="inEmail" type="email" autocomplete="email" required></label>
+      <label class="f">Password<input id="inPass" type="password" autocomplete="current-password" required minlength="6"></label>
+      <button class="btn" type="submit" id="inBtn">Log in</button>
+    </form>
+
+    <form id="fUp" autocomplete="on" hidden>
+      <label class="f">Full name<input id="upName" type="text" autocomplete="name" required maxlength="80"></label>
+      <label class="f">USN / Roll no.<input id="upUsn" type="text" required maxlength="20" placeholder="e.g. 4SO25ME001"></label>
+      <label class="f">Email<input id="upEmail" type="email" autocomplete="email" required></label>
+      <label class="f">Password (min. 6 characters)<input id="upPass" type="password" autocomplete="new-password" required minlength="6"></label>
+      <button class="btn" type="submit" id="upBtn">Create account</button>
+    </form>
+
+    <p class="small">Your semester data is private to your account. <a href="index.html#sim">Continue as guest</a></p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const alertBox = $('alert');
+  const say = (msg, kind) => { alertBox.textContent = msg; alertBox.className = 'alert ' + kind; };
+  const tab = up => {
+    $('tabIn').classList.toggle('on', !up); $('tabUp').classList.toggle('on', up);
+    $('fIn').hidden = up; $('fUp').hidden = !up; alertBox.className = 'alert';
+  };
+  $('tabIn').addEventListener('click', () => tab(false));
+  $('tabUp').addEventListener('click', () => tab(true));
+  if (location.hash === '#signup') tab(true);
+
+  const go = () => { location.href = 'index.html#sim'; };
+
+  if (!DB.configured) {
+    say('The database is not connected yet, so login is unavailable. You can still use the simulator as a guest.', 'warn');
+    $('inBtn').disabled = $('upBtn').disabled = true;
+  } else {
+    DB.client.auth.getSession().then(({data}) => { if (data.session) go(); });
+  }
+
+  $('fIn').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('inBtn'); b.disabled = true; b.textContent = 'Logging in…';
+    const {error} = await DB.client.auth.signInWithPassword({email: $('inEmail').value.trim(), password: $('inPass').value});
+    b.disabled = false; b.textContent = 'Log in';
+    if (error) say(/confirm/i.test(error.message) ? 'Please confirm your email first. Check your inbox for the link.' : error.message, 'err');
+    else go();
+  });
+
+  $('fUp').addEventListener('submit', async e => {
+    e.preventDefault();
+    const full_name = $('upName').value.trim(), usn = $('upUsn').value.trim().toUpperCase();
+    const b = $('upBtn'); b.disabled = true; b.textContent = 'Creating account…';
+    const {data, error} = await DB.client.auth.signUp({
+      email: $('upEmail').value.trim(), password: $('upPass').value,
+      options: {data: {full_name, usn}, emailRedirectTo: location.origin + '/index.html'}
+    });
+    b.disabled = false; b.textContent = 'Create account';
+    if (error) return say(error.message, 'err');
+    if (data.session) {
+      await DB.client.from('student_records').upsert({user_id: data.user.id, full_name, usn});
+      go();
+    } else {
+      tab(false); $('inEmail').value = $('upEmail').value;
+      say('Account created. Check your email for a confirmation link, then log in here.', 'ok');
+    }
+  });
+}
+</script>
+</body>
+</html>
